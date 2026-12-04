@@ -125,4 +125,3 @@ extraction accuracy — because for a payments tool a missed error is far worse 
 - Integrate with the payment system for true cross-system duplicate detection.
 - Source-location highlighting on the document when a field is selected.
 
-## Demo: _add link to a 3–5 minute video_
