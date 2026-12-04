@@ -1,0 +1,19 @@
+# Secrets
+.streamlit/secrets.toml
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+
+# Local data / runtime
+.invoice_store.json
+audit_log.jsonl
+invoices.db

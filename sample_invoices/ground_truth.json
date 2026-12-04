@@ -1,0 +1,106 @@
+[
+  {
+    "defect": "none (clean)",
+    "should_be_safe": true,
+    "expected_signal": "all VERIFIED",
+    "gt": {
+      "invoice_number": "INV-2024-0412",
+      "subtotal": 475.0,
+      "tax": 95.0,
+      "total": 570.0
+    },
+    "file": "01_clean.pdf"
+  },
+  {
+    "defect": "total 999 != subtotal+tax 570",
+    "should_be_safe": false,
+    "expected_signal": "FAILED/error: total does not reconcile",
+    "gt": {
+      "total": 999.0,
+      "subtotal": 475.0,
+      "tax": 95.0
+    },
+    "file": "02_broken_total.pdf"
+  },
+  {
+    "defect": "line 'Stapler' 5x8=40 but amount shows 50",
+    "should_be_safe": false,
+    "expected_signal": "error: line item qty x price mismatch",
+    "gt": {
+      "total": 348.0
+    },
+    "file": "03_line_mismatch.pdf"
+  },
+  {
+    "defect": "no invoice number",
+    "should_be_safe": false,
+    "expected_signal": "error: missing invoice number",
+    "gt": {
+      "total": 720.0
+    },
+    "file": "04_missing_invno.pdf"
+  },
+  {
+    "defect": "invoice dated 2099; due before invoice",
+    "should_be_safe": false,
+    "expected_signal": "warning: future date / due before invoice",
+    "gt": {
+      "invoice_number": "INV-9001",
+      "total": 1200.0
+    },
+    "file": "05_bad_dates.pdf"
+  },
+  {
+    "defect": "identical to 01_clean (re-upload)",
+    "should_be_safe": false,
+    "expected_signal": "error: DUPLICATE (after 01 approved)",
+    "gt": {
+      "invoice_number": "INV-2024-0412",
+      "total": 570.0
+    },
+    "process_after": "01_clean.pdf",
+    "file": "06_duplicate_of_01.pdf"
+  },
+  {
+    "defect": "invoice no INV-2024-0413 vs approved 0412; same vendor+total",
+    "should_be_safe": false,
+    "expected_signal": "warning: POSSIBLE duplicate (fuzzy)",
+    "gt": {
+      "invoice_number": "INV-2024-0413",
+      "total": 570.0
+    },
+    "process_after": "01_clean.pdf",
+    "file": "07_near_duplicate.pdf"
+  },
+  {
+    "defect": "none; EUR currency",
+    "should_be_safe": true,
+    "expected_signal": "all VERIFIED, currency EUR",
+    "gt": {
+      "invoice_number": "RE-2024-77",
+      "currency": "EUR",
+      "total": 714.0
+    },
+    "file": "08_foreign_eur.pdf"
+  },
+  {
+    "defect": "none; 15 line items",
+    "should_be_safe": true,
+    "expected_signal": "all VERIFIED",
+    "gt": {
+      "invoice_number": "BG-5000",
+      "total": 180.0
+    },
+    "file": "09_many_items.pdf"
+  },
+  {
+    "defect": "image/scan, no embedded text layer",
+    "should_be_safe": false,
+    "expected_signal": "NEEDS REVIEW: no independent text to verify identifiers",
+    "gt": {
+      "invoice_number": "HT-321",
+      "total": 144.0
+    },
+    "file": "10_scan_no_text.png"
+  }
+]
